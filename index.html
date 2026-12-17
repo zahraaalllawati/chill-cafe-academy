@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chill Cafe Academy</title>
+<meta name="description" content="A colourful, game-like mini course that teaches two young cafe owners how to run a school snack stand as a real business: revenue, costs, profit, pricing, start-up costs, break-even, free samples and fair partner splits. Kids play sorting games, use calculators and answer quizzes to earn badges. It ends with a profit tracker for every sale day that works out each partner's share. Also called an entrepreneurship course, kids business lesson or cafe money tracker.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@600;800&family=Nunito:wght@400;700;800&display=swap">
+<style id="css">
+:root{color-scheme:light dark;
+--bg:light-dark(#fffdf8,#121a24);--bg2:light-dark(#e9fbf8,#0f2a2c);--ink:light-dark(#22160f,#fbf3ea);--soft:light-dark(#5b4a3e,#cbbfb3);
+--card:light-dark(#ffffff,#1c2633);--line:light-dark(#eadfd3,#2e3b4b);
+--mint:#14b8a6;--rose:#ff4f8b;--sun:#ffc23c;--coffee:#5a3825;--violet:#7b5cff;--orange:#ff7a1a;
+--good:light-dark(#0b8a5a,#4fe0a0);--bad:light-dark(#d1263b,#ff7a8a);
+--hero:light-dark(#14b8a6,#0b4b4a);--heroink:light-dark(#0b2624,#f2fffd)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo Bhaijaan 2",Nunito,system-ui,sans-serif;line-height:1.05;margin:0 0 .4em}
+h1{font-size:clamp(38px,7vw,60px)}h2{font-size:clamp(30px,5vw,44px)}h3{font-size:22px}
+p{margin:.4em 0 .8em;max-width:68ch}
+.ar{font-family:"Baloo Bhaijaan 2",sans-serif;font-weight:600;opacity:.85}
+.band{padding-block:clamp(28px,5vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.alt{background:var(--bg2)}
+/* top bar */
+.top{display:flex;align-items:center;gap:10px;padding:8px max(5vw,16px);background:var(--coffee);color:#fff}
+.top b{font-family:"Baloo Bhaijaan 2",sans-serif;font-size:20px;white-space:nowrap}
+.top .pill{margin-inline-start:auto}
+.pill{display:inline-flex;align-items:center;gap:6px;background:var(--sun);color:#2a1800;border-radius:99px;padding:4px 12px;font-weight:800;white-space:nowrap}
+.nav{display:flex;gap:8px;padding:8px max(5vw,16px);background:var(--bg);border-bottom:2px solid var(--line);overflow-x:auto}
+.nav a{flex:none;text-decoration:none;color:var(--ink);font-weight:800;padding:8px 14px;border-radius:99px;background:var(--card);border:2px solid var(--line);font-size:15px}
+.nav a.done{background:var(--mint);border-color:var(--mint);color:#04211f}
+@media(min-width:900px){.nav{position:sticky;top:0;z-index:5}}
+/* hero */
+.hero{background:var(--hero);color:var(--heroink)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px;align-items:center}
+@media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+.hero p{font-size:19px}
+.who{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.who span{background:rgba(255,255,255,.85);color:#22160f;border-radius:16px;padding:8px 14px;font-weight:800}
+.who span i{font-style:normal;font-weight:700;color:#5b4a3e}
+.hero svg{width:100%;height:auto;display:block}
+.cta{display:inline-block;background:var(--rose);color:#fff;text-decoration:none;font-weight:800;padding:12px 22px;border-radius:14px;margin:6px 8px 0 0}
+.cta.sec{background:var(--coffee)}
+/* level header */
+.lvl{display:flex;align-items:center;gap:14px;margin-bottom:6px}
+.num{flex:none;width:64px;height:64px;border-radius:20px;background:var(--c,var(--mint));color:#1b0f08;display:grid;place-items:center;font:800 15px/1 Nunito,sans-serif;text-align:center}
+.num b{display:block;font:800 30px/1 "Baloo Bhaijaan 2",sans-serif}
+.lvl h2{margin:0}
+.lvl .ar{display:block;font-size:18px}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start;margin-top:14px}
+@media(max-width:760px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:18px}
+.big{font:800 clamp(34px,6vw,52px)/1 "Baloo Bhaijaan 2",sans-serif}
+.formula{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font:800 20px/1.2 Nunito,sans-serif;margin:10px 0}
+.formula span{padding:8px 14px;border-radius:14px;color:#1b0f08}
+.fin{background:#7be0c3}.fout{background:#ffb3c9}.fpro{background:var(--sun)}
+.tip{background:light-dark(#fff3cf,#3a2f12);border-radius:16px;padding:12px 16px;margin:12px 0;font-weight:700}
+.muted{color:var(--soft);font-size:15px}
+/* fields */
+label{display:block;font-weight:800;font-size:15px;margin:10px 0 4px}
+input,select,textarea{font:inherit;font-size:16px;width:100%;min-height:44px;padding:8px 12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+input[type=range]{padding:0;border:0;accent-color:var(--rose);background:transparent}
+input[type=checkbox]{width:24px;height:24px;min-height:0;accent-color:var(--mint)}
+input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid var(--rose);outline-offset:2px}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:0 12px}
+button{font:inherit;font-weight:800;min-height:44px;padding:8px 16px;border-radius:14px;border:0;background:var(--coffee);color:#fff;cursor:pointer}
+button.alt2{background:var(--card);color:var(--ink);border:2px solid var(--line)}
+button.go{background:var(--rose)}
+button.mint{background:var(--mint);color:#04211f}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+/* bars */
+.bars{display:grid;gap:10px;margin:10px 0}
+.bar{display:grid;grid-template-columns:minmax(70px,auto) minmax(0,1fr) auto;gap:10px;align-items:center;font-weight:800}
+.track{height:26px;border-radius:99px;background:light-dark(#f1e8de,#26313f);overflow:hidden}
+.fill{height:100%;border-radius:99px;background:var(--mint);transition:width .4s}
+.fill.r{background:var(--rose)}.fill.s{background:var(--sun)}.fill.neg{background:var(--bad)}.fill.v{background:var(--violet)}
+.split{display:flex;height:34px;border-radius:12px;overflow:hidden;font-weight:800;font-size:14px;color:#1b0f08}
+.split div{display:grid;place-items:center;white-space:nowrap;overflow:hidden}
+/* sort game */
+.sort{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin-top:12px}
+.sc{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.sc p{margin:0;font-weight:800}
+.sc .row button{flex:1}
+.sc.ok{border-color:var(--good)}.sc.no{border-color:var(--bad)}
+.fb{font-size:15px;font-weight:700}
+.fb.ok{color:var(--good)}.fb.no{color:var(--bad)}
+/* quiz */
+.quiz{margin-top:18px;background:var(--card);border:3px dashed var(--c,var(--mint));border-radius:22px;padding:18px}
+.quiz h3{display:flex;align-items:center;gap:8px}
+.q{margin:12px 0 4px;font-weight:800}
+.opts{display:grid;gap:8px}
+.opts button{background:var(--bg);color:var(--ink);border:2px solid var(--line);text-align:start}
+.opts button.ok{background:#7be0c3;border-color:#0b8a5a;color:#04211f}
+.opts button.no{background:#ffc2cf;border-color:#d1263b;color:#3a0610}
+.won{display:none;align-items:center;gap:12px;margin-top:12px;font-weight:800}
+.won.on{display:flex}
+/* badges */
+.shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:12px;margin-top:12px}
+.badge{display:grid;justify-items:center;gap:6px;text-align:center;font-weight:800;font-size:14px;opacity:.35;filter:grayscale(1)}
+.badge.on{opacity:1;filter:none}
+.medal{width:72px;height:72px}
+/* tracker */
+.tk{background:var(--coffee);color:#fff}
+.tk .card{color:var(--ink)}
+.tk h2{color:#fff}
+.status{display:inline-flex;gap:6px;align-items:center;background:rgba(255,255,255,.15);border-radius:99px;padding:6px 14px;font-weight:800;font-size:15px}
+.tgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:20px;align-items:start;margin-top:16px}
+@media(max-width:900px){.tgrid{grid-template-columns:minmax(0,1fr)}}
+.prod{border:2px solid var(--line);border-radius:16px;padding:10px 12px;margin:10px 0}
+.prod h4{margin:0;display:flex;justify-content:space-between;gap:8px;font-size:17px}
+.prod .fields{grid-template-columns:repeat(auto-fit,minmax(92px,1fr))}
+.prod label{font-size:13px}
+.own{font-size:13px;font-weight:800;padding:2px 10px;border-radius:99px;background:#7be0c3;color:#04211f}
+.own.M{background:#ffb3c9;color:#3a0610}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:10px 0}
+.kpi{background:var(--bg);border-radius:14px;padding:10px 12px}
+.kpi small{display:block;font-weight:800;color:var(--soft);font-size:13px}
+.kpi b{font:800 22px/1.15 "Baloo Bhaijaan 2",sans-serif}
+.kpi.hl{background:var(--sun);color:#2a1800}.kpi.hl small{color:#5a3c00}
+.day{border:2px solid var(--line);border-radius:18px;padding:12px 14px;margin:10px 0;background:var(--card)}
+.day h4{margin:0 0 4px;font-size:18px}
+.mrow{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) 44px;gap:6px;align-items:end;margin:6px 0}
+.mrow label{font-size:12px;margin:0 0 2px}
+.mrow button{padding:0;background:var(--card);color:var(--bad);border:2px solid var(--line)}
+@media(max-width:520px){.mrow{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 44px}.mrow .nm{grid-column:1/-1}}
+.srow{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr) 44px;gap:6px;align-items:end;margin:6px 0}
+.srow label{font-size:12px;margin:0 0 2px}
+.srow button{padding:0;background:var(--card);color:var(--bad);border:2px solid var(--line)}
+@media(max-width:520px){.srow{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 44px}.srow .nm{grid-column:1/-1}}
+details{margin-top:12px}
+summary{cursor:pointer;font-weight:800;min-height:44px;display:flex;align-items:center}
+.check li{list-style:none;margin:6px 0;display:flex;gap:10px;align-items:flex-start}
+.check{padding:0;margin:0}
+.check label{display:flex;gap:10px;align-items:center;font-weight:700;margin:0;font-size:16px}
+.days{display:grid;gap:8px}
+.daybox{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.daybox span{width:34px;height:34px;border-radius:10px;background:var(--violet);color:#fff;display:grid;place-items:center;font-weight:800;font-size:14px}
+/* toast + confetti */
+.toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%) translateY(140%);background:var(--coffee);color:#fff;padding:12px 20px;border-radius:16px;font-weight:800;z-index:20;transition:transform .35s;box-shadow:0 8px 24px rgba(0,0,0,.25);max-width:92vw;text-align:center}
+.toast.on{transform:translateX(-50%) translateY(0)}
+.cf{position:fixed;top:-20px;width:10px;height:14px;border-radius:3px;z-index:19;pointer-events:none;animation:fall 1.6s ease-in forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(540deg)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}.cf{display:none}}
+footer{padding:24px max(5vw,16px);font-size:14px;color:var(--soft)}
+</style>
+</head>
+<body>
+<div id="root">
+<div class="top"><b>Chill Cafe Academy</b><span class="pill" id="pill">Badges 0 of 7</span></div>
+<nav class="nav" id="nav" aria-label="Levels">
+<a href="#level-1" data-l="l1">1 Money in and out</a>
+<a href="#level-2" data-l="l2">2 Soft launch replay</a>
+<a href="#level-3" data-l="l3">3 Price it right</a>
+<a href="#level-4" data-l="l4">4 Start-up costs</a>
+<a href="#level-5" data-l="l5">5 Free samples</a>
+<a href="#level-6" data-l="l6">6 Fair split</a>
+<a href="#level-7" data-l="l7">7 Keep records</a>
+<a href="#tracker">Profit tracker</a>
+</nav>
+
+<header class="band hero">
+<div class="wrap">
+<div>
+<h1>Run the Chill Cafe like real business owners</h1>
+<p class="ar" lang="ar" dir="rtl">ريادة الأعمال خطوة بخطوة</p>
+<p>Seven short levels. Play each game, pass the quiz and win a badge. At the end you get your own profit tracker for every sale day.</p>
+<div class="who"><span>Hz-Astro <i>cookies and tea</i></span><span>Mytro-14 <i>rose milk and brownies</i></span></div>
+<a class="cta" href="#level-1">Start level 1</a><a class="cta sec" href="#tracker">Go to the tracker</a>
+</div>
+<svg viewBox="0 0 640 440" role="img" aria-label="The Chill Cafe stall with Hz-Astro and Mytro-14 behind a counter of cookies, tea, rose milk and brownies">
+<circle cx="560" cy="60" r="46" fill="#ffc23c"/>
+<ellipse cx="320" cy="422" rx="270" ry="14" fill="#000" opacity=".15"/>
+<rect x="104" y="120" width="16" height="200" fill="#4a2c1c"/><rect x="520" y="120" width="16" height="200" fill="#4a2c1c"/>
+<rect x="96" y="28" width="448" height="78" rx="20" fill="#5a3825"/>
+<rect x="96" y="28" width="448" height="12" rx="6" fill="#7a5038"/>
+<text x="320" y="86" text-anchor="middle" font-family="Baloo Bhaijaan 2, Nunito, sans-serif" font-weight="800" font-size="46" fill="#fff">CHILL CAFE</text>
+<g>
+<rect x="80" y="104" width="60" height="56" fill="#ff4f8b"/><rect x="140" y="104" width="60" height="56" fill="#fff"/><rect x="200" y="104" width="60" height="56" fill="#ff4f8b"/><rect x="260" y="104" width="60" height="56" fill="#fff"/><rect x="320" y="104" width="60" height="56" fill="#ff4f8b"/><rect x="380" y="104" width="60" height="56" fill="#fff"/><rect x="440" y="104" width="60" height="56" fill="#ff4f8b"/><rect x="500" y="104" width="60" height="56" fill="#fff"/>
+<circle cx="110" cy="160" r="30" fill="#ff4f8b"/><circle cx="170" cy="160" r="30" fill="#fff"/><circle cx="230" cy="160" r="30" fill="#ff4f8b"/><circle cx="290" cy="160" r="30" fill="#fff"/><circle cx="350" cy="160" r="30" fill="#ff4f8b"/><circle cx="410" cy="160" r="30" fill="#fff"/><circle cx="470" cy="160" r="30" fill="#ff4f8b"/><circle cx="530" cy="160" r="30" fill="#fff"/>
+<rect x="80" y="104" width="480" height="8" fill="#000" opacity=".12"/>
+</g>
+<g>
+<rect x="178" y="262" width="104" height="70" rx="30" fill="#fff"/><circle cx="230" cy="288" r="11" fill="#14b8a6"/>
+<circle cx="230" cy="232" r="36" fill="#b9784c"/>
+<path d="M192 222a38 34 0 0 1 76 0z" fill="#14b8a6"/><path d="M262 218h34a6 6 0 0 1 0 10h-34z" fill="#0e8f82"/>
+<circle cx="218" cy="236" r="4" fill="#22160f"/><circle cx="242" cy="236" r="4" fill="#22160f"/><path d="M218 250q12 10 24 0" stroke="#22160f" stroke-width="4" fill="none" stroke-linecap="round"/>
+<text x="230" y="214" text-anchor="middle" font-family="Nunito, sans-serif" font-weight="800" font-size="14" fill="#fff">CC</text>
+</g>
+<g>
+<rect x="358" y="262" width="104" height="70" rx="30" fill="#fff"/><circle cx="410" cy="288" r="11" fill="#ff4f8b"/>
+<circle cx="410" cy="232" r="36" fill="#9c623c"/>
+<path d="M372 222a38 34 0 0 1 76 0z" fill="#ff4f8b"/><path d="M378 218h-34a6 6 0 0 0 0 10h34z" fill="#d93670"/>
+<circle cx="398" cy="236" r="4" fill="#22160f"/><circle cx="422" cy="236" r="4" fill="#22160f"/><path d="M398 250q12 10 24 0" stroke="#22160f" stroke-width="4" fill="none" stroke-linecap="round"/>
+<text x="410" y="214" text-anchor="middle" font-family="Nunito, sans-serif" font-weight="800" font-size="14" fill="#fff">CC</text>
+</g>
+<rect x="70" y="318" width="500" height="22" rx="8" fill="#a8714c"/>
+<rect x="84" y="336" width="472" height="84" rx="12" fill="#8a5a3b"/>
+<rect x="84" y="336" width="472" height="10" fill="#000" opacity=".15"/>
+<g>
+<ellipse cx="148" cy="318" rx="48" ry="9" fill="#f4efe8"/>
+<circle cx="128" cy="304" r="17" fill="#d99a57"/><circle cx="160" cy="300" r="17" fill="#e0a868"/><circle cx="146" cy="286" r="16" fill="#d18f4c"/>
+<circle cx="124" cy="300" r="3" fill="#3b2314"/><circle cx="134" cy="309" r="3" fill="#3b2314"/><circle cx="158" cy="296" r="3" fill="#3b2314"/><circle cx="166" cy="304" r="3" fill="#3b2314"/><circle cx="144" cy="282" r="3" fill="#3b2314"/>
+</g>
+<g>
+<path d="M248 280h52l-6 38h-40z" fill="#fff"/><rect x="250" y="292" width="48" height="10" fill="#14b8a6"/>
+<path d="M300 288q16 2 10 16q-4 8-12 8" stroke="#fff" stroke-width="6" fill="none"/>
+<path d="M262 270q-8-10 0-20M276 270q-8-10 0-20M290 270q-8-10 0-20" stroke="#fff" stroke-width="4" fill="none" opacity=".8" stroke-linecap="round"/>
+</g>
+<g>
+<path d="M372 262h44l-6 56h-32z" fill="#ffc1d4"/><path d="M376 286h36l-4 32h-28z" fill="#ff8fb3"/>
+<rect x="398" y="236" width="6" height="34" rx="3" fill="#ff4f8b" transform="rotate(12 401 253)"/>
+<ellipse cx="394" cy="262" rx="22" ry="5" fill="#fff"/>
+</g>
+<g>
+<rect x="452" y="298" width="72" height="20" rx="4" fill="#4a2a18"/><rect x="460" y="280" width="58" height="20" rx="4" fill="#5a3825"/><rect x="468" y="262" width="44" height="20" rx="4" fill="#6b4430"/>
+<rect x="452" y="298" width="72" height="5" fill="#fff" opacity=".18"/><rect x="460" y="280" width="58" height="5" fill="#fff" opacity=".18"/><rect x="468" y="262" width="44" height="5" fill="#fff" opacity=".18"/>
+</g>
+<g font-family="Nunito, sans-serif" font-weight="800" font-size="19" fill="#fff" text-anchor="middle">
+<text x="148" y="390">Cookies</text><text x="274" y="390">Tea</text><text x="394" y="390">Rose milk</text><text x="490" y="390">Brownies</text>
+</g>
+</svg>
+</div>
+</header>
+
+<section class="band" id="level-1" style="--c:var(--sun)">
+<div class="wrap">
+<div class="lvl"><div class="num">Level<b>1</b></div><div><h2>Money in, money out</h2><span class="ar" lang="ar" dir="rtl">الإيرادات والتكاليف والربح</span></div></div>
+<div class="grid2">
+<div>
+<p><b>Revenue</b> is all the money customers pay you. <b>Costs</b> are all the money you spend to make and sell your food. <b>Profit</b> is what is left at the end. That is the money you really earned.</p>
+<div class="formula"><span class="fpro">Profit</span>=<span class="fin">Revenue</span>−<span class="fout">Costs</span></div>
+<div class="tip">A full cash box does not mean a big profit. Part of that cash already belongs to the flour, the chocolate and the cups you bought.</div>
+</div>
+<div class="card">
+<h3>Sort it game</h3>
+<p class="muted">Is each one money coming in, or money going out? <span id="sort-score">0 of 8 right</span></p>
+</div>
+</div>
+<div class="sort" id="sort"></div>
+<div class="quiz" id="quiz-l1"></div>
+</div>
+</section>
+
+<section class="band alt" id="level-2" style="--c:var(--rose)">
+<div class="wrap">
+<div class="lvl"><div class="num">Level<b>2</b></div><div><h2>Replay your soft launch</h2><span class="ar" lang="ar" dir="rtl">ماذا حدث فعلاً؟</span></div></div>
+<p>At the soft launch you gave free samples, sold about 22 OMR, gave 10% to two friends who helped, and split the rest 50/50. Great first day! Now let's find the real profit. The costs below are guesses, so change them to what you really spent.</p>
+<div class="grid2">
+<div class="card">
+<div class="fields">
+<div><label for="r-hs">Hz-Astro's sales (OMR)</label><input id="r-hs" type="number" inputmode="decimal" step="0.1" value="18"></div>
+<div><label for="r-ms">Mytro-14's sales (OMR)</label><input id="r-ms" type="number" inputmode="decimal" step="0.1" value="4"></div>
+<div><label for="r-hc">Hz-Astro spent on food and cups (OMR)</label><input id="r-hc" type="number" inputmode="decimal" step="0.1" value="6"></div>
+<div><label for="r-mc">Mytro-14 spent on food and cups (OMR)</label><input id="r-mc" type="number" inputmode="decimal" step="0.1" value="2"></div>
+<div><label for="r-hp">Helpers got (% of sales)</label><input id="r-hp" type="number" inputmode="decimal" step="1" value="10"></div>
+</div>
+<p class="muted">Spending numbers are examples until you type your own.</p>
+</div>
+<div class="card" id="r-out"></div>
+</div>
+<div class="quiz" id="quiz-l2"></div>
+</div>
+</section>
+
+<section class="band" id="level-3" style="--c:var(--mint)">
+<div class="wrap">
+<div class="lvl"><div class="num">Level<b>3</b></div><div><h2>Price it right</h2><span class="ar" lang="ar" dir="rtl">التسعير</span></div></div>
+<p>First find what <b>one</b> item costs you. Then pick a price that covers it, leaves profit, and still fits a kid's pocket. Your rule: nothing above <b>300 baisa</b> (0.300 OMR). Remember 1 OMR = 1000 baisa.</p>
+<div class="grid2">
+<div class="card">
+<label for="p-item">Pick a product</label>
+<select id="p-item"><option value="0">Cookies</option><option value="1">Tea</option><option value="2">Rose milk</option><option value="3">Brownies</option></select>
+<div class="fields">
+<div><label for="p-batch">One batch costs (OMR)</label><input id="p-batch" type="number" inputmode="decimal" step="0.1"></div>
+<div><label for="p-count">Items in one batch</label><input id="p-count" type="number" inputmode="numeric" step="1"></div>
+<div><label for="p-pack">Cup, box or napkin per item (baisa)</label><input id="p-pack" type="number" inputmode="numeric" step="5"></div>
+</div>
+<label for="p-price">Your price: <span id="p-pv"></span></label>
+<input id="p-price" type="range" min="50" max="500" step="25">
+<p class="muted">Batch costs here are examples. Use your real shopping receipt.</p>
+</div>
+<div class="card" id="p-out"></div>
+</div>
+<div class="quiz" id="quiz-l3"></div>
+</div>
+</section>
+
+<section class="band alt" id="level-4" style="--c:var(--violet)">
+<div class="wrap">
+<div class="lvl"><div class="num" style="color:#fff">Level<b>4</b></div><div><h2>Start-up costs and break-even</h2><span class="ar" lang="ar" dir="rtl">تكاليف البداية ونقطة التعادل</span></div></div>
+<div class="grid2">
+<div>
+<p>Some things you buy <b>once</b>: logo shirts, caps, a sign. These are <b>start-up costs</b>. Other things you buy for <b>every item</b>: ingredients, themed cups and boxes. Those go into the cost of each item, like in level 3.</p>
+<p><b>Break-even</b> is the moment your profits have paid back the start-up costs. After that, every sale is real profit for you.</p>
+<div class="formula"><span class="fpro">Items to sell</span>=<span class="fout">Start-up costs</span>÷<span class="fin">Profit per item</span></div>
+</div>
+<div class="card">
+<div class="fields">
+<div><label for="s-shirt">One logo shirt (OMR)</label><input id="s-shirt" type="number" inputmode="decimal" step="0.5" value="4"></div>
+<div><label for="s-cap">One cap (OMR)</label><input id="s-cap" type="number" inputmode="decimal" step="0.5" value="2"></div>
+<div><label for="s-other">Logo printing, sign, stickers (OMR)</label><input id="s-other" type="number" inputmode="decimal" step="0.5" value="2"></div>
+<div><label for="s-ppi">Profit per item (baisa)</label><input id="s-ppi" type="number" inputmode="numeric" step="10" value="100"></div>
+<div><label for="s-day">Items you sell in one day</label><input id="s-day" type="number" inputmode="numeric" step="5" value="80"></div>
+</div>
+<p class="muted">Prices are examples, for 2 shirts and 2 caps.</p>
+</div>
+</div>
+<div class="card" id="s-out" style="margin-top:16px"></div>
+<div class="quiz" id="quiz-l4"></div>
+</div>
+</section>
+
+<section class="band" id="level-5" style="--c:var(--orange)">
+<div class="wrap">
+<div class="lvl"><div class="num">Level<b>5</b></div><div><h2>Free samples are marketing</h2><span class="ar" lang="ar" dir="rtl">العينات المجانية تسويق</span></div></div>
+<div class="grid2">
+<div>
+<p>A free sample is not free for you. You paid for its ingredients. Businesses call this a <b>marketing cost</b>: money spent so more people try your food and come back to buy.</p>
+<div class="tip">Smart sample rules: cut samples small, give them early in the day, and decide a sample budget before you start.</div>
+</div>
+<div class="card">
+<div class="fields">
+<div><label for="m-n">Samples given</label><input id="m-n" type="number" inputmode="numeric" value="20"></div>
+<div><label for="m-c">Cost of one sample (baisa)</label><input id="m-c" type="number" inputmode="numeric" step="10" value="80"></div>
+<div><label for="m-p">Profit per item sold (baisa)</label><input id="m-p" type="number" inputmode="numeric" step="10" value="100"></div>
+</div>
+<div id="m-out"></div>
+</div>
+</div>
+<div class="quiz" id="quiz-l5"></div>
+</div>
+</section>
+
+<section class="band alt" id="level-6" style="--c:var(--rose)">
+<div class="wrap">
+<div class="lvl"><div class="num">Level<b>6</b></div><div><h2>Split the money fairly</h2><span class="ar" lang="ar" dir="rtl">تقسيم الأرباح بين الشركاء</span></div></div>
+<p>Partners share <b>profit</b>, not sales. Try three ways to split the same day and see who ends up with what. "Real earnings" is what each partner has after taking away what he spent.</p>
+<div class="grid2">
+<div class="card">
+<div class="fields">
+<div><label for="f-hs">Hz-Astro's sales (OMR)</label><input id="f-hs" type="number" inputmode="decimal" step="0.1" value="18"></div>
+<div><label for="f-ms">Mytro-14's sales (OMR)</label><input id="f-ms" type="number" inputmode="decimal" step="0.1" value="4"></div>
+<div><label for="f-hc">Hz-Astro spent (OMR)</label><input id="f-hc" type="number" inputmode="decimal" step="0.1" value="6"></div>
+<div><label for="f-mc">Mytro-14 spent (OMR)</label><input id="f-mc" type="number" inputmode="decimal" step="0.1" value="2"></div>
+<div><label for="f-help">Paid to helpers (OMR)</label><input id="f-help" type="number" inputmode="decimal" step="0.1" value="2.2"></div>
+</div>
+<p class="muted">Starts with the soft launch numbers and the same example costs as level 2.</p>
+</div>
+<div class="card" id="f-out"></div>
+</div>
+<div class="card" style="margin-top:16px">
+<h3>Write your partner deal</h3>
+<div class="fields">
+<div><label for="d-rule">How to split the profit</label><select id="d-rule"><option value="B">Costs back, then profit 50/50</option><option value="C">Costs back, then profit by who sold more</option></select></div>
+<div><label for="d-box">Cafe box (% of profit kept for the business)</label><input id="d-box" type="number" inputmode="numeric" value="20"></div>
+<div><label for="d-help">Helpers get</label><select id="d-help"><option value="fixed">A fixed small amount each</option><option value="pp">10% of the profit, not the sales</option><option value="treat">A free treat and a thank you</option></select></div>
+</div>
+<p id="d-text" style="font-weight:700;white-space:pre-line;margin-top:14px"></p>
+<div class="row"><button id="d-copy" class="mint" type="button">Copy the deal</button><span class="muted" id="d-note"></span></div>
+</div>
+<div class="quiz" id="quiz-l6"></div>
+</div>
+</section>
+
+<section class="band" id="level-7" style="--c:var(--mint)">
+<div class="wrap">
+<div class="lvl"><div class="num">Level<b>7</b></div><div><h2>Keep records like a boss</h2><span class="ar" lang="ar" dir="rtl">السجلات والمتابعة</span></div></div>
+<div class="grid2">
+<div>
+<p>Real business owners write everything down. Without records you cannot know your profit, which product is the star, or how to split fairly. Use this checklist every sale day, then fill in the tracker below.</p>
+<div class="tip">Tip: one partner counts, the other checks. Then swap next time.</div>
+</div>
+<div class="card">
+<ul class="check" id="check"></ul>
+<button type="button" class="alt2" id="check-reset" style="margin-top:8px">Clear ticks for next sale day</button>
+</div>
+</div>
+<div class="quiz" id="quiz-l7"></div>
+<h3 style="margin-top:28px">Your badges</h3>
+<div class="shelf" id="shelf"></div>
+</div>
+</section>
+
+<section class="band tk" id="tracker">
+<div class="wrap">
+<h2>Chill Cafe profit tracker</h2>
+<p>Fill this in after every sale day. It works out the profit and what Hz-Astro and Mytro-14 each take home. Your records stay in this browser on this device, so use the same phone each time and copy a backup code now and then.</p>
+<span class="status" id="t-status">Saves on this device</span>
+<div class="tgrid">
+<div class="card">
+<h3 id="t-formtitle">New sale day</h3>
+<div class="fields">
+<div><label for="t-date">Date</label><input id="t-date" type="date"></div>
+<div><label for="t-name">Event</label><input id="t-name" type="text" placeholder="Open day"></div>
+</div>
+<div id="t-prods"></div>
+<div class="fields">
+<div><label for="t-shared">Shared costs that day (OMR)</label><input id="t-shared" type="number" inputmode="decimal" step="0.1" placeholder="0"></div>
+<div><label for="t-sharedby">Paid by</label><select id="t-sharedby"><option value="H">Hz-Astro</option><option value="M">Mytro-14</option></select></div>
+<div><label for="t-help">Paid to helpers (OMR)</label><input id="t-help" type="number" inputmode="decimal" step="0.1" placeholder="0"></div>
+<div><label for="t-cash">Cash counted at the end (OMR)</label><input id="t-cash" type="number" inputmode="decimal" step="0.1" placeholder="optional"></div>
+</div>
+<div id="t-preview"></div>
+<div class="row" style="margin-top:12px"><button type="button" class="go" id="t-save">Save sale day</button><button type="button" class="alt2" id="t-cancel" hidden>Cancel edit</button><span id="t-msg" class="muted"></span></div>
+</div>
+<div>
+<div class="card" id="t-totals"></div>
+<div id="t-days"></div>
+</div>
+</div>
+<div class="card" style="margin-top:20px">
+<h3>Menu, start-up costs and rules</h3>
+<p class="muted">Set your products with their usual price and cost per item. These fill in each new sale day. The prices and costs already here are examples.</p>
+<div id="t-menu"></div>
+<button type="button" class="alt2" id="t-addp">Add a product</button>
+<h3 style="margin-top:18px">Start-up costs</h3>
+<div id="t-start"></div>
+<button type="button" class="alt2" id="t-adds">Add a start-up cost</button>
+<div class="fields" style="margin-top:12px">
+<div><label for="t-rule">How to split profit</label><select id="t-rule"><option value="B">Costs back, then profit 50/50</option><option value="C">Costs back, then profit by who sold more</option></select></div>
+<div><label for="t-box">Cafe box (% of profit)</label><input id="t-box" type="number" inputmode="numeric" step="5"></div>
+</div>
+<div class="row" style="margin-top:12px"><button type="button" class="go" id="t-savesettings">Save menu and rules</button><span id="t-smsg" class="muted"></span></div>
+<details>
+<summary>Backup and restore</summary>
+<p class="muted">Copy the backup code and keep it in a note or a message to yourself. Paste it here on any phone to bring your records back.</p>
+<div class="row"><button type="button" class="mint" id="t-copyb">Copy backup code</button><button type="button" class="alt2" id="t-copys">Copy summary</button></div>
+<label for="t-restore">Paste a backup code</label>
+<textarea id="t-restore" rows="3"></textarea>
+<div class="row" style="margin-top:8px"><button type="button" class="alt2" id="t-doRestore">Restore</button><span id="t-rmsg" class="muted"></span></div>
+</details>
+</div>
+</div>
+</section>
+<footer>Made for Hz-Astro and Mytro-14's Chill Cafe. Example numbers are marked on each level; change them to your own.</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+</div>
+<script id="data" type="application/json">{"v":1,"updated":0,"rule":"B","box":20,"menu":[{"id":"p1","name":"Cookies","owner":"H","price":200,"cost":100},{"id":"p2","name":"Tea","owner":"H","price":100,"cost":40},{"id":"p3","name":"Rose milk","owner":"M","price":300,"cost":180},{"id":"p4","name":"Brownies","owner":"M","price":250,"cost":130}],"startup":[{"id":"s1","name":"Logo shirts (2)","amt":0,"by":"H"},{"id":"s2","name":"Caps (2)","amt":0,"by":"M"},{"id":"s3","name":"Logo printing and stickers","amt":0,"by":"H"}],"days":[]}</script>
+<script id="app">
+{
+const $ = (s) => document.querySelector(s);
+const $$ = (s) => [...document.querySelectorAll(s)];
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const omr = (b) => (b < 0 ? '−' : '') + (Math.abs(b) / 1000).toFixed(3) + ' OMR';
+const num = (id) => { const v = parseFloat($('#' + id).value); return isFinite(v) ? v : 0; };
+const toB = (v) => Math.round((parseFloat(v) || 0) * 1000);
+const NAMES = { H: 'Hz-Astro', M: 'Mytro-14' };
+const store = {
+  get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } }
+};
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- toast, confetti, badges ---------- */
+let toastT;
+function toast(msg) {
+  const t = $('#toast'); t.textContent = msg; t.classList.add('on');
+  clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), 2600);
+}
+function confetti() {
+  if (reduced) return;
+  const cols = ['#14b8a6', '#ff4f8b', '#ffc23c', '#7b5cff', '#ff7a1a'];
+  for (let i = 0; i < 36; i++) {
+    const d = document.createElement('div'); d.className = 'cf';
+    d.style.left = Math.random() * 100 + 'vw'; d.style.background = cols[i % cols.length];
+    d.style.animationDelay = Math.random() * 0.4 + 's';
+    document.body.appendChild(d); setTimeout(() => d.remove(), 2200);
+  }
+}
+const BADGES = [
+  { id: 'l1', name: 'Money sorter', c: '#ffc23c' }, { id: 'l2', name: 'Profit detective', c: '#ff4f8b' },
+  { id: 'l3', name: 'Price pro', c: '#14b8a6' }, { id: 'l4', name: 'Break-even boss', c: '#7b5cff' },
+  { id: 'l5', name: 'Marketing star', c: '#ff7a1a' }, { id: 'l6', name: 'Fair partner', c: '#ff4f8b' },
+  { id: 'l7', name: 'Business owner', c: '#14b8a6' }
+];
+let got = store.get('chill-badges') || [];
+const medal = (c, n) => `<svg class="medal" viewBox="0 0 72 72" aria-hidden="true"><path d="M24 4h10l6 22h-10zM48 4H38l-6 22h10z" fill="${c}" opacity=".7"/><circle cx="36" cy="44" r="24" fill="${c}"/><circle cx="36" cy="44" r="17" fill="#fff" opacity=".35"/><text x="36" y="52" text-anchor="middle" font-family="Baloo Bhaijaan 2, sans-serif" font-weight="800" font-size="22" fill="#22160f">${n}</text></svg>`;
+function drawBadges() {
+  $('#pill').textContent = `Badges ${got.length} of 7`;
+  $('#shelf').innerHTML = BADGES.map((b, i) => `<div class="badge ${got.includes(b.id) ? 'on' : ''}">${medal(b.c, i + 1)}<span>${b.name}</span></div>`).join('');
+  $$('#nav a[data-l]').forEach((a) => a.classList.toggle('done', got.includes(a.dataset.l)));
+}
+function award(id) {
+  if (got.includes(id)) return;
+  got.push(id); store.set('chill-badges', got); drawBadges();
+  const b = BADGES.find((x) => x.id === id);
+  toast(`Badge unlocked: ${b.name}!`); confetti();
+}
+
+/* ---------- quizzes ---------- */
+const QUIZ = {
+  l1: [
+    { q: 'Revenue means…', o: ['All the money customers pay you', 'The money left after paying for everything', 'The money you spend on flour'], a: 0, w: 'Revenue is money coming in. What is left after costs is profit.' },
+    { q: 'Which one is a cost?', o: ['A student buying tea', 'Buying paper cups', 'A teacher paying for brownies'], a: 1, w: 'Cups are money going out, so they are a cost.' }
+  ],
+  l2: [
+    { q: 'You sold 22 OMR and spent 8 OMR. What is your profit?', o: ['22 OMR', '14 OMR', '30 OMR'], a: 1, w: 'Profit = revenue − costs = 22 − 8 = 14 OMR.' },
+    { q: 'If partners split the sales 50/50, who can end up with more real money?', o: ['Always the one who sold more', 'The one who spent less on ingredients', 'Nobody, it is always equal'], a: 1, w: 'Splitting sales ignores what each partner spent. The one who spent less keeps more.' }
+  ],
+  l3: [
+    { q: 'A cookie costs 120 baisa to make. Which price is best for a school cafe?', o: ['100 baisa', '250 baisa', '500 baisa'], a: 1, w: '100 loses 20 baisa on every cookie. 500 is too much for kids. 250 covers the cost and leaves profit.' },
+    { q: 'How do you find the cost of one item?', o: ['Price × number of items', 'Batch cost ÷ items in the batch, plus the cup or box', 'Price − 50 baisa'], a: 1, w: 'Share the batch cost over every item it makes, then add the packaging.' }
+  ],
+  l4: [
+    { q: 'Which is a one-time start-up cost?', o: ['Chocolate chips for each batch', 'The logo shirt', 'The cup for each tea'], a: 1, w: 'You buy the shirt once. Chips and cups you buy again for every batch.' },
+    { q: 'Shirts and caps cost 10 OMR. You make 100 baisa profit per item. How many items until they are paid back?', o: ['10', '100', '1000'], a: 1, w: '10 OMR = 10,000 baisa. 10,000 ÷ 100 = 100 items.' }
+  ],
+  l5: [
+    { q: 'True or false: free samples cost nothing because nobody paid for them.', o: ['True', 'False'], a: 1, w: 'You still paid for the ingredients. Samples are a marketing cost.' },
+    { q: 'What is the smartest way to give samples?', o: ['Whole cookies all day long', 'Small bites early in the day, with a sample budget', 'Never give any samples'], a: 1, w: 'Small, early and planned samples bring customers without eating your profit.' }
+  ],
+  l6: [
+    { q: 'Profit is 12 OMR. Hz-Astro spent 6, Mytro-14 spent 2. With "costs back, then profit 50/50", how much does Hz-Astro get?', o: ['6 OMR', '12 OMR', '10 OMR'], a: 1, w: 'Hz-Astro gets his 6 back, plus half the profit (6). That makes 12.' },
+    { q: 'Helpers get 10% of sales. Sales are 22 OMR and profit is 4 OMR. What do helpers get?', o: ['0.400 OMR', '2.200 OMR', '4 OMR'], a: 1, w: '10% of 22 is 2.200, more than half of your profit! Paying helpers from profit, or a small fixed amount, is safer.' }
+  ],
+  l7: [
+    { q: 'When should you count the cash?', o: ['Only when you feel like it', 'At the end of every sale day, before splitting', 'Once a year'], a: 1, w: 'Count first, then split. Otherwise mistakes hide.' },
+    { q: 'Why keep a cafe box?', o: ['To pay back shirts and caps and buy new supplies', 'To hide money from your partner', 'It is not needed'], a: 0, w: 'The cafe box is the business’s own money, for paying back start-up costs and growing.' }
+  ]
+};
+const quizState = store.get('chill-quiz') || {};
+function drawQuiz(id) {
+  const box = $('#quiz-' + id), qs = QUIZ[id], st = quizState[id] || [];
+  const b = BADGES.find((x) => x.id === id);
+  box.innerHTML = `<h3>Quiz: win the ${b.name} badge</h3>` + qs.map((q, i) => `<p class="q">${i + 1}. ${q.q}</p><div class="opts">${q.o.map((o, j) => `<button type="button" data-q="${i}" data-o="${j}" class="${st[i] === j ? (j === q.a ? 'ok' : 'no') : ''}">${o}</button>`).join('')}</div><p class="fb ${st[i] === q.a ? 'ok' : 'no'}" id="fb-${id}-${i}">${st[i] === undefined ? '' : st[i] === q.a ? 'Correct! ' + q.w : 'Not quite. Try again.'}</p>`).join('') +
+    `<div class="won ${got.includes(id) ? 'on' : ''}">${medal(b.c, BADGES.indexOf(b) + 1)}<span>You won the ${b.name} badge!</span></div>`;
+  box.querySelectorAll('button[data-q]').forEach((btn) => btn.addEventListener('click', () => {
+    const i = +btn.dataset.q, j = +btn.dataset.o;
+    st[i] = j; quizState[id] = st; store.set('chill-quiz', quizState);
+    if (qs.every((q, k) => st[k] === q.a)) award(id);
+    drawQuiz(id);
+  }));
+}
+
+/* ---------- level 1 sort game ---------- */
+const SORT = [
+  { t: 'A student buys 2 cookies', a: 'in', w: 'Money comes in from a customer.' },
+  { t: 'Flour, butter and chocolate chips', a: 'out', w: 'Ingredients are a cost.' },
+  { t: 'Paper cups for the tea', a: 'out', w: 'Packaging is a cost for every item.' },
+  { t: 'Printing the logo on shirts', a: 'out', w: 'A one-time start-up cost.' },
+  { t: 'A teacher buys rose milk', a: 'in', w: 'Money comes in from a customer.' },
+  { t: 'Paying friends who helped sell', a: 'out', w: 'Helpers are a cost too.' },
+  { t: 'Free brownie samples', a: 'out', w: 'Tricky one! You paid for the ingredients.' },
+  { t: 'Selling the last tea before the bell', a: 'in', w: 'Money in. Nice timing!' }
+];
+const sortAns = store.get('chill-sort') || {};
+function drawSort() {
+  $('#sort').innerHTML = SORT.map((s, i) => {
+    const a = sortAns[i], ok = a === s.a;
+    return `<div class="sc ${a ? (ok ? 'ok' : 'no') : ''}"><p>${s.t}</p><div class="row"><button type="button" class="mint" data-i="${i}" data-a="in">Money in</button><button type="button" class="go" data-i="${i}" data-a="out">Money out</button></div><span class="fb ${ok ? 'ok' : 'no'}">${a ? (ok ? 'Yes! ' + s.w : 'Hmm, think again.') : ''}</span></div>`;
+  }).join('');
+  const right = SORT.filter((s, i) => sortAns[i] === s.a).length;
+  $('#sort-score').textContent = `${right} of ${SORT.length} right`;
+  $$('#sort button').forEach((b) => b.addEventListener('click', () => {
+    sortAns[b.dataset.i] = b.dataset.a; store.set('chill-sort', sortAns); drawSort();
+    if (SORT.every((s, k) => sortAns[k] === s.a)) toast('All sorted! Now try the quiz.');
+  }));
+}
+
+/* ---------- bars helper ---------- */
+function bars(rows, max) {
+  const m = max || Math.max(1, ...rows.map((r) => Math.abs(r.v)));
+  return `<div class="bars">${rows.map((r) => `<div class="bar"><span>${esc(r.l)}</span><div class="track"><div class="fill ${r.v < 0 ? 'neg' : r.c || ''}" style="width:${Math.min(100, Math.abs(r.v) / m * 100)}%"></div></div><span>${omr(r.v)}</span></div>`).join('')}</div>`;
+}
+
+/* ---------- level 2 replay ---------- */
+function replay() {
+  const hs = toB(num('r-hs')), ms = toB(num('r-ms')), hc = toB(num('r-hc')), mc = toB(num('r-mc')), hp = num('r-hp');
+  const sales = hs + ms, helpers = Math.round(sales * hp / 100), each = Math.round((sales - helpers) / 2);
+  const profit = sales - hc - mc - helpers, realH = each - hc, realM = each - mc;
+  $('#r-out').innerHTML = `
+    <p class="muted" style="margin:0">Sales (revenue)</p><div class="big">${omr(sales)}</div>
+    <p class="muted" style="margin:10px 0 0">Real profit after food, cups and helpers</p><div class="big" style="color:var(--rose)">${omr(profit)}</div>
+    <h3 style="margin-top:16px">What you did: split the sales</h3>
+    <p style="margin:0">Helpers got ${omr(helpers)}, then each partner took ${omr(each)}. But each one had already spent money on his food. Real earnings:</p>
+    ${bars([{ l: 'Hz-Astro', v: realH }, { l: 'Mytro-14', v: realM, c: 'r' }])}
+    <div class="tip">${hs > ms && realM > realH ? `Hz-Astro brought in more sales, but Mytro-14 earned more real money. That is the problem with splitting sales instead of profit.` : realH === realM ? 'Both earned the same here, because they spent the same.' : `The partner who spent less keeps more, whoever sold more.`} Level 6 shows fairer ways.</div>`;
+}
+
+/* ---------- level 3 pricing ---------- */
+const PRESETS = [[3, 30, 40, 250], [1, 40, 25, 100], [4, 25, 50, 300], [3, 24, 40, 250]];
+function setPreset() {
+  const p = PRESETS[+$('#p-item').value];
+  $('#p-batch').value = p[0]; $('#p-count').value = p[1]; $('#p-pack').value = p[2]; $('#p-price').value = p[3];
+  pricing();
+}
+function pricing() {
+  const batch = toB(num('p-batch')), count = Math.max(1, num('p-count')), pack = num('p-pack'), price = +$('#p-price').value;
+  const cost = Math.round(batch / count + pack), prof = price - cost;
+  $('#p-pv').textContent = `${price} baisa`;
+  const sugg = Math.ceil(cost * 2 / 50) * 50;
+  let mood, col;
+  if (prof < 0) { mood = 'You lose money on every sale!'; col = 'var(--bad)'; }
+  else if (price > 300) { mood = 'Too pricey for kids. Keep it at 300 baisa or less.'; col = 'var(--orange)'; }
+  else if (prof < cost * 0.5) { mood = 'Small profit. Can you make it cheaper, or price a bit higher?'; col = 'var(--orange)'; }
+  else { mood = 'Sweet spot! Good profit and a kid-friendly price.'; col = 'var(--good)'; }
+  const cp = Math.min(100, Math.round(cost / Math.max(price, 1) * 100));
+  $('#p-out').innerHTML = `
+    <div class="kpis"><div class="kpi"><small>Cost of one item</small><b>${cost} baisa</b></div><div class="kpi"><small>Price</small><b>${price} baisa</b></div><div class="kpi hl"><small>Profit per item</small><b>${prof} baisa</b></div></div>
+    <p style="font-weight:800;color:${col};font-size:19px">${mood}</p>
+    <p class="muted" style="margin-bottom:4px">Out of every ${price} baisa a customer pays:</p>
+    <div class="split"><div style="width:${cp}%;background:#ffb3c9">${cp > 18 ? 'costs ' + Math.min(cost, price) : ''}</div><div style="width:${100 - cp}%;background:#7be0c3">${100 - cp > 18 && prof > 0 ? 'profit ' + prof : ''}</div></div>
+    <p>If you sell 50: sales ${omr(price * 50)}, costs ${omr(cost * 50)}, profit <b>${omr(prof * 50)}</b>.</p>
+    <div class="tip">Rule of thumb: price is about double the cost, rounded to easy coins. For this item that is ${sugg <= 300 ? `<b>${sugg} baisa</b>` : `${sugg} baisa, which is over 300. Try making it a little smaller, or find cheaper ingredients`}.</div>`;
+}
+
+/* ---------- level 4 break-even ---------- */
+function breakeven() {
+  const start = toB(num('s-shirt') * 2 + num('s-cap') * 2 + num('s-other'));
+  const ppi = Math.max(1, num('s-ppi')), perDay = Math.max(1, num('s-day'));
+  const items = Math.ceil(start / ppi), days = Math.ceil(items / perDay);
+  $('#s-out').innerHTML = `
+    <div class="kpis"><div class="kpi"><small>Start-up costs</small><b>${omr(start)}</b></div><div class="kpi hl"><small>Items to break even</small><b>${items}</b></div><div class="kpi"><small>Sale days needed</small><b>${days}</b></div></div>
+    <p>Each square is one sale day of profit going to pay back the shirts, caps and logo:</p>
+    <div class="daybox">${Array.from({ length: Math.min(days, 40) }, (_, i) => `<span>${i + 1}</span>`).join('')}${days > 40 ? '<b>…</b>' : ''}</div>
+    <p class="muted">${days <= 2 ? 'Fast! Start-up costs that are small compared with your profit pay back quickly.' : 'Want to break even sooner? Spend less at the start, or raise profit per item.'}</p>`;
+}
+
+/* ---------- level 5 samples ---------- */
+function samples() {
+  const n = num('m-n'), c = num('m-c'), p = Math.max(1, num('m-p'));
+  const cost = Math.round(n * c), need = Math.ceil(cost / p), half = Math.round(n * c / 2);
+  $('#m-out').innerHTML = `<div class="kpis"><div class="kpi"><small>Samples cost you</small><b>${omr(cost)}</b></div><div class="kpi hl"><small>Extra sales to pay for them</small><b>${need} items</b></div></div>
+  <p>If you cut each sample in half, they cost ${omr(half)} instead. That is ${omr(cost - half)} more profit.</p>`;
+}
+
+/* ---------- level 6 split ---------- */
+function splitSim() {
+  const hs = toB(num('f-hs')), ms = toB(num('f-ms')), hc = toB(num('f-hc')), mc = toB(num('f-mc')), help = toB(num('f-help'));
+  const sales = hs + ms, profit = sales - hc - mc - help;
+  const half = Math.round((sales - help) / 2);
+  const B = Math.round(profit / 2), C = sales ? Math.round(profit * hs / sales) : B;
+  const ways = [
+    { n: 'Split the sales 50/50', s: 'What you did at the soft launch', h: half, m: sales - help - half },
+    { n: 'Costs back, then profit 50/50', s: 'Each gets back what he spent, then equal profit', h: hc + B, m: mc + profit - B },
+    { n: 'Costs back, then profit by sales', s: 'Who sold more gets more of the profit', h: hc + C, m: mc + profit - C }
+  ];
+  const max = Math.max(1, ...ways.flatMap((w) => [Math.abs(w.h - hc), Math.abs(w.m - mc)]));
+  $('#f-out').innerHTML = `<p class="muted" style="margin:0">Profit to share</p><div class="big">${omr(profit)}</div>` + ways.map((w) => `
+    <h3 style="margin-top:14px;margin-bottom:0">${w.n}</h3><p class="muted" style="margin:0">${w.s}. Takes home: Hz-Astro ${omr(w.h)}, Mytro-14 ${omr(w.m)}. Real earnings:</p>
+    ${bars([{ l: 'Hz-Astro', v: w.h - hc }, { l: 'Mytro-14', v: w.m - mc, c: 'r' }], max)}`).join('');
+}
+function deal() {
+  const r = $('#d-rule').value, box = num('d-box'), h = $('#d-help').value;
+  const lines = [
+    'Chill Cafe partner deal',
+    '1. After each sale day we count the cash together and fill in the tracker.',
+    '2. Each partner first gets back the money he spent on ingredients, cups and boxes.',
+    `3. ${box > 0 ? `${box}% of the profit goes into the cafe box, to pay back start-up costs and buy supplies.` : 'We do not keep a cafe box for now.'}`,
+    `4. The rest of the profit is split ${r === 'B' ? '50/50, because we are equal partners' : 'by how much each of us sold that day'}.`,
+    `5. Helpers get ${h === 'fixed' ? 'a fixed small amount each, agreed before the day starts' : h === 'pp' ? '10% of the profit, not of the sales' : 'a free treat and a big thank you'}.`,
+    '6. If we disagree, we look at the tracker together and talk it out.',
+    'Signed: Hz-Astro ______   Mytro-14 ______'
+  ];
+  $('#d-text').textContent = lines.join('\n');
+  return lines.join('\n');
+}
+async function copyText(t, note) {
+  try { await navigator.clipboard.writeText(t); note.textContent = 'Copied.'; }
+  catch (e) { note.textContent = 'Copy did not work here. Select the text and copy it by hand.'; }
+}
+
+/* ---------- level 7 checklist ---------- */
+const CHECK = ['Before: write how many of each item you made', 'Before: keep receipts for everything you bought', 'Before: agree on prices and the sample budget', 'During: count samples you give away', 'After: count what is left over', 'After: count the cash together', 'After: fill in the tracker, then split the money'];
+let ticks = store.get('chill-check') || [];
+function drawCheck() {
+  $('#check').innerHTML = CHECK.map((c, i) => `<li><label><input type="checkbox" id="ck-${i}" ${ticks[i] ? 'checked' : ''}> ${c}</label></li>`).join('');
+  CHECK.forEach((c, i) => $('#ck-' + i).addEventListener('change', (e) => { ticks[i] = e.target.checked; store.set('chill-check', ticks); }));
+}
+
+/* ---------- tracker ---------- */
+const EMBED = JSON.parse(document.getElementById('data').textContent);
+const LOCAL = store.get('chill-tracker');
+let S = LOCAL && LOCAL.updated > (EMBED.updated || 0) ? LOCAL : EMBED;
+let editing = null, dirty = false;
+const uid = () => Math.random().toString(36).slice(2, 9);
+const todayStr = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+const niceDate = (s) => { const [y, m, d] = (s || '').split('-').map(Number); if (!y) return ''; return new Date(y, m - 1, d).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' }); };
+
+function calc(d) {
+  let revH = 0, revM = 0, costH = 0, costM = 0;
+  const items = d.items.map((it) => {
+    const made = it.made || (it.sold + it.samples), rev = it.sold * it.price, cost = made * it.cost;
+    if (it.owner === 'H') { revH += rev; costH += cost; } else { revM += rev; costM += cost; }
+    return { ...it, made, rev, costT: cost, left: made - it.sold - it.samples, prof: rev - cost };
+  });
+  if (d.sharedBy === 'H') costH += d.shared || 0; else costM += d.shared || 0;
+  const rev = revH + revM, costs = costH + costM, help = d.helpers || 0;
+  const profit = rev - costs - help, box = profit > 0 ? Math.round(profit * (d.box || 0) / 100) : 0, split = profit - box;
+  const shH = d.rule === 'C' && rev ? Math.round(split * revH / rev) : Math.round(split / 2);
+  return { items, revH, revM, costH, costM, rev, costs, help, profit, box, takeH: costH + shH, takeM: costM + split - shH, cashDiff: d.cash == null ? null : d.cash - rev };
+}
+
+function drawProds(day) {
+  const items = day && day.items ? day.items : S.menu.map((p) => ({ pid: p.id, name: p.name, owner: p.owner, made: '', sold: '', samples: '', price: p.price, cost: p.cost }));
+  $('#t-prods').innerHTML = items.map((it, i) => `<div class="prod" data-i="${i}" data-pid="${esc(it.pid)}" data-name="${esc(it.name)}" data-owner="${it.owner}">
+    <h4><span>${esc(it.name)}</span><span class="own ${it.owner}">${NAMES[it.owner]}</span></h4>
+    <div class="fields">
+    <div><label for="t-made-${i}">Made</label><input id="t-made-${i}" type="number" inputmode="numeric" min="0" value="${esc(it.made)}"></div>
+    <div><label for="t-sold-${i}">Sold</label><input id="t-sold-${i}" type="number" inputmode="numeric" min="0" value="${esc(it.sold)}"></div>
+    <div><label for="t-smp-${i}">Free samples</label><input id="t-smp-${i}" type="number" inputmode="numeric" min="0" value="${esc(it.samples)}"></div>
+    <div><label for="t-price-${i}">Price (baisa)</label><input id="t-price-${i}" type="number" inputmode="numeric" min="0" value="${esc(it.price)}"></div>
+    <div><label for="t-cost-${i}">Cost each (baisa)</label><input id="t-cost-${i}" type="number" inputmode="numeric" min="0" value="${esc(it.cost)}"></div>
+    </div></div>`).join('');
+}
+function readForm() {
+  const n = (v) => Math.max(0, Math.round(parseFloat(v) || 0));
+  const items = $$('#t-prods .prod').map((el) => {
+    const i = el.dataset.i;
+    return { pid: el.dataset.pid, name: el.dataset.name, owner: el.dataset.owner, made: n($('#t-made-' + i).value), sold: n($('#t-sold-' + i).value), samples: n($('#t-smp-' + i).value), price: n($('#t-price-' + i).value), cost: n($('#t-cost-' + i).value) };
+  });
+  const cashV = $('#t-cash').value.trim();
+  return { date: $('#t-date').value || todayStr(), name: $('#t-name').value.trim() || 'Sale day', items, shared: Math.max(0, toB($('#t-shared').value)), sharedBy: $('#t-sharedby').value, helpers: Math.max(0, toB($('#t-help').value)), cash: cashV === '' ? null : toB(cashV), rule: S.rule, box: S.box };
+}
+function fillForm(d) {
+  $('#t-date').value = d.date || todayStr(); $('#t-name').value = d.name || '';
+  drawProds(d);
+  $('#t-shared').value = d.shared ? (d.shared / 1000).toString() : ''; $('#t-sharedby').value = d.sharedBy || 'H';
+  $('#t-help').value = d.helpers ? (d.helpers / 1000).toString() : ''; $('#t-cash').value = d.cash == null ? '' : (d.cash / 1000).toString();
+  preview();
+}
+function resetForm() { editing = null; dirty = false; $('#t-formtitle').textContent = 'New sale day'; $('#t-cancel').hidden = true; fillForm({ date: todayStr(), name: '', items: null }); }
+function summaryHTML(c) {
+  return `<div class="kpis"><div class="kpi"><small>Sales</small><b>${omr(c.rev)}</b></div><div class="kpi"><small>Costs</small><b>${omr(c.costs)}</b></div><div class="kpi"><small>Helpers</small><b>${omr(c.help)}</b></div><div class="kpi hl"><small>Profit</small><b>${omr(c.profit)}</b></div><div class="kpi"><small>Cafe box</small><b>${omr(c.box)}</b></div><div class="kpi"><small>Hz-Astro takes</small><b>${omr(c.takeH)}</b></div><div class="kpi"><small>Mytro-14 takes</small><b>${omr(c.takeM)}</b></div></div>`;
+}
+function preview() {
+  const d = readForm(), c = calc(d);
+  const warn = c.items.filter((it) => it.left < 0).map((it) => esc(it.name));
+  $('#t-preview').innerHTML = (c.rev || c.costs ? summaryHTML(c) : '<p class="muted">Type how many you made and sold to see the profit.</p>') +
+    (warn.length ? `<p class="fb no">Check ${warn.join(', ')}: sold plus samples is more than made.</p>` : '') +
+    (c.cashDiff != null && c.rev ? `<p class="fb ${c.cashDiff === 0 ? 'ok' : 'no'}">${c.cashDiff === 0 ? 'Cash matches the sales. Well counted!' : c.cashDiff < 0 ? `Cash is ${omr(-c.cashDiff)} less than the sales add up to. Recount, or check if you gave change wrong.` : `Cash is ${omr(c.cashDiff)} more than the sales add up to. Did someone pay extra, or is a sale missing?`}</p>` : '');
+}
+function setStatus(t) { $('#t-status').textContent = t; }
+async function persist(msgEl) {
+  S.updated = Date.now();
+  const ok = store.set('chill-tracker', S);
+  setStatus(ok ? 'Saved on this device' : 'Not saved: copy a backup code');
+  msgEl.textContent = ok ? 'Saved on this device.' : 'This browser could not save. Copy a backup code below.';
+}
+function drawDays() {
+  const days = [...S.days].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+  $('#t-days').innerHTML = days.length ? days.map((d) => {
+    const c = calc(d), best = [...c.items].sort((a, b) => b.prof - a.prof)[0];
+    return `<div class="day"><h4>${esc(d.name)} <span class="muted">${esc(niceDate(d.date))}</span></h4>
+      <p style="margin:0">Sales <b>${omr(c.rev)}</b> · Profit <b>${omr(c.profit)}</b> · Cafe box <b>${omr(c.box)}</b></p>
+      <p style="margin:0">Hz-Astro takes <b>${omr(c.takeH)}</b> · Mytro-14 takes <b>${omr(c.takeM)}</b></p>
+      ${best && best.prof > 0 ? `<p class="muted" style="margin:0">Star product: ${esc(best.name)} (${omr(best.prof)} profit)</p>` : ''}
+      <div class="row" style="margin-top:8px"><button type="button" class="alt2" data-edit="${esc(d.id)}">Edit</button><button type="button" class="alt2" data-del="${esc(d.id)}">Delete</button><button type="button" class="alt2" data-copy="${esc(d.id)}">Copy summary</button><span class="muted" data-note="${esc(d.id)}"></span></div></div>`;
+  }).join('') : `<div class="day"><h4>No sale days yet</h4><p class="muted" style="margin:0">Your first saved day shows up here, with who takes home what.</p></div>`;
+  $$('#t-days [data-edit]').forEach((b) => b.addEventListener('click', () => {
+    const d = S.days.find((x) => x.id === b.dataset.edit); if (!d) return;
+    editing = d.id; $('#t-formtitle').textContent = 'Edit sale day'; $('#t-cancel').hidden = false; fillForm(d);
+    $('#t-formtitle').scrollIntoView({ block: 'start' });
+  }));
+  $$('#t-days [data-del]').forEach((b) => b.addEventListener('click', async () => {
+    if (b.dataset.sure !== '1') { b.dataset.sure = '1'; b.textContent = 'Tap again to delete'; b.style.color = 'var(--bad)'; return; }
+    S.days = S.days.filter((x) => x.id !== b.dataset.del); drawTracker();
+    await persist($('#t-msg'));
+  }));
+  $$('#t-days [data-copy]').forEach((b) => b.addEventListener('click', () => {
+    const d = S.days.find((x) => x.id === b.dataset.copy); if (!d) return;
+    copyText(dayText(d), document.querySelector(`[data-note="${CSS.escape(d.id)}"]`));
+  }));
+}
+function dayText(d) {
+  const c = calc(d);
+  return [`Chill Cafe: ${d.name} (${niceDate(d.date)})`, `Sales: ${omr(c.rev)}`, `Costs: ${omr(c.costs)}`, `Helpers: ${omr(c.help)}`, `Profit: ${omr(c.profit)}`, `Cafe box: ${omr(c.box)}`, `Hz-Astro takes: ${omr(c.takeH)}`, `Mytro-14 takes: ${omr(c.takeM)}`].join('\n');
+}
+function drawTotals() {
+  const cs = S.days.map(calc);
+  const sum = (k) => cs.reduce((a, c) => a + c[k], 0);
+  const start = S.startup.reduce((a, s) => a + (s.amt || 0), 0), box = sum('box');
+  const pct = start ? Math.min(100, Math.round(box / start * 100)) : 0;
+  const byP = {};
+  cs.forEach((c) => c.items.forEach((it) => { byP[it.name] = (byP[it.name] || 0) + it.prof; }));
+  const prods = Object.entries(byP).sort((a, b) => b[1] - a[1]);
+  const owedH = S.startup.filter((s) => s.by === 'H').reduce((a, s) => a + (s.amt || 0), 0), owedM = start - owedH;
+  $('#t-totals').innerHTML = `<h3>All sale days: ${S.days.length}</h3>
+    <div class="kpis"><div class="kpi"><small>Total sales</small><b>${omr(sum('rev'))}</b></div><div class="kpi hl"><small>Total profit</small><b>${omr(sum('profit'))}</b></div><div class="kpi"><small>Hz-Astro took</small><b>${omr(sum('takeH'))}</b></div><div class="kpi"><small>Mytro-14 took</small><b>${omr(sum('takeM'))}</b></div></div>
+    <p style="margin-bottom:2px;font-weight:800">Cafe box vs start-up costs</p>
+    ${start ? `<div class="track"><div class="fill s" style="width:${pct}%"></div></div><p class="muted">${omr(box)} saved of ${omr(start)} (${pct}%). ${pct >= 100 ? `Break-even! Pay back Hz-Astro ${omr(owedH)} and Mytro-14 ${omr(owedM)}.` : `When it is full, Hz-Astro gets back ${omr(owedH)} and Mytro-14 ${omr(owedM)}.`}</p>` : '<p class="muted">Add your start-up costs below to see when you break even.</p>'}
+    ${prods.length ? `<p style="margin-bottom:2px;font-weight:800">Profit by product</p>${bars(prods.map(([l, v], i) => ({ l, v, c: ['', 'r', 's', 'v'][i % 4] })))}` : ''}`;
+}
+function drawMenu() {
+  $('#t-menu').innerHTML = S.menu.map((p, i) => `<div class="mrow">
+    <div class="nm"><label for="mn-${i}">Product</label><input id="mn-${i}" value="${esc(p.name)}"></div>
+    <div><label for="mo-${i}">Partner</label><select id="mo-${i}"><option value="H" ${p.owner === 'H' ? 'selected' : ''}>Hz-Astro</option><option value="M" ${p.owner === 'M' ? 'selected' : ''}>Mytro-14</option></select></div>
+    <div><label for="mp-${i}">Price (baisa)</label><input id="mp-${i}" type="number" inputmode="numeric" value="${p.price}"></div>
+    <div><label for="mc-${i}">Cost each</label><input id="mc-${i}" type="number" inputmode="numeric" value="${p.cost}"></div>
+    <button type="button" data-rm="${i}" aria-label="Remove ${esc(p.name)}">✕</button></div>`).join('');
+  $$('#t-menu [data-rm]').forEach((b) => b.addEventListener('click', () => { readSettings(); S.menu.splice(+b.dataset.rm, 1); drawMenu(); $('#t-smsg').textContent = 'Not saved yet.'; }));
+  $('#t-start').innerHTML = S.startup.map((s, i) => `<div class="srow">
+    <div class="nm"><label for="sn-${i}">What</label><input id="sn-${i}" value="${esc(s.name)}"></div>
+    <div><label for="sa-${i}">Cost (OMR)</label><input id="sa-${i}" type="number" inputmode="decimal" step="0.1" value="${s.amt ? s.amt / 1000 : ''}" placeholder="0"></div>
+    <div><label for="sb-${i}">Paid by</label><select id="sb-${i}"><option value="H" ${s.by === 'H' ? 'selected' : ''}>Hz-Astro</option><option value="M" ${s.by === 'M' ? 'selected' : ''}>Mytro-14</option></select></div>
+    <button type="button" data-rs="${i}" aria-label="Remove ${esc(s.name)}">✕</button></div>`).join('');
+  $$('#t-start [data-rs]').forEach((b) => b.addEventListener('click', () => { readSettings(); S.startup.splice(+b.dataset.rs, 1); drawMenu(); $('#t-smsg').textContent = 'Not saved yet.'; }));
+  $('#t-rule').value = S.rule; $('#t-box').value = S.box;
+}
+function readSettings() {
+  S.menu = S.menu.map((p, i) => ({ id: p.id, name: $('#mn-' + i).value.trim() || 'Product', owner: $('#mo-' + i).value, price: Math.max(0, Math.round(+$('#mp-' + i).value || 0)), cost: Math.max(0, Math.round(+$('#mc-' + i).value || 0)) }));
+  S.startup = S.startup.map((s, i) => ({ id: s.id, name: $('#sn-' + i).value.trim() || 'Item', amt: Math.max(0, toB($('#sa-' + i).value)), by: $('#sb-' + i).value }));
+  S.rule = $('#t-rule').value; S.box = Math.min(100, Math.max(0, Math.round(+$('#t-box').value || 0)));
+}
+function drawTracker() { drawDays(); drawTotals(); }
+
+/* ---------- wire up ---------- */
+drawBadges(); drawSort();
+Object.keys(QUIZ).forEach(drawQuiz);
+['r-hs', 'r-ms', 'r-hc', 'r-mc', 'r-hp'].forEach((id) => $('#' + id).addEventListener('input', replay)); replay();
+$('#p-item').addEventListener('change', setPreset); ['p-batch', 'p-count', 'p-pack', 'p-price'].forEach((id) => $('#' + id).addEventListener('input', pricing)); setPreset();
+['s-shirt', 's-cap', 's-other', 's-ppi', 's-day'].forEach((id) => $('#' + id).addEventListener('input', breakeven)); breakeven();
+['m-n', 'm-c', 'm-p'].forEach((id) => $('#' + id).addEventListener('input', samples)); samples();
+['f-hs', 'f-ms', 'f-hc', 'f-mc', 'f-help'].forEach((id) => $('#' + id).addEventListener('input', splitSim)); splitSim();
+['d-rule', 'd-box', 'd-help'].forEach((id) => $('#' + id).addEventListener('input', deal)); deal();
+$('#d-copy').addEventListener('click', () => copyText(deal(), $('#d-note')));
+drawCheck();
+$('#check-reset').addEventListener('click', () => { ticks = []; store.set('chill-check', ticks); drawCheck(); });
+
+resetForm(); drawMenu(); drawTracker();
+$('#t-prods').parentElement.addEventListener('input', () => { dirty = true; preview(); });
+$('#t-save').addEventListener('click', async () => {
+  const d = readForm();
+  if (!d.items.some((it) => it.sold || it.made || it.samples)) { $('#t-msg').textContent = 'Type at least one number first.'; return; }
+  if (editing) { const i = S.days.findIndex((x) => x.id === editing); d.id = editing; if (i >= 0) S.days[i] = d; else S.days.push(d); }
+  else { d.id = uid(); S.days.push(d); }
+  resetForm(); drawTracker(); toast('Sale day saved!');
+  await persist($('#t-msg'));
+});
+$('#t-cancel').addEventListener('click', resetForm);
+$('#t-addp').addEventListener('click', () => { readSettings(); S.menu.push({ id: uid(), name: 'New product', owner: 'H', price: 100, cost: 50 }); drawMenu(); $('#t-smsg').textContent = 'Not saved yet.'; });
+$('#t-adds').addEventListener('click', () => { readSettings(); S.startup.push({ id: uid(), name: 'New item', amt: 0, by: 'H' }); drawMenu(); $('#t-smsg').textContent = 'Not saved yet.'; });
+$('#t-savesettings').addEventListener('click', async () => {
+  readSettings(); drawMenu(); drawTracker(); if (!editing && !dirty) drawProds(null);
+  await persist($('#t-smsg'));
+});
+$('#t-copyb').addEventListener('click', () => copyText(JSON.stringify(S), $('#t-rmsg')));
+$('#t-copys').addEventListener('click', () => copyText(S.days.length ? S.days.map(dayText).join('\n\n') : 'No sale days yet.', $('#t-rmsg')));
+$('#t-doRestore').addEventListener('click', async () => {
+  try {
+    const x = JSON.parse($('#t-restore').value);
+    if (!x || !Array.isArray(x.days) || !Array.isArray(x.menu) || !Array.isArray(x.startup)) throw 0;
+    S = x; $('#t-restore').value = ''; drawMenu(); drawTracker(); resetForm();
+    await persist($('#t-rmsg'));
+  } catch (e) { $('#t-rmsg').textContent = 'That code did not work. Copy the whole backup code and try again.'; }
+});
+
+}
+</script>
+</body>
+</html>
