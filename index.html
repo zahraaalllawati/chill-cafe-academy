@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Chill Cafe Academy</title>
-<meta name="description" content="A colourful, game-like mini course that teaches two young cafe owners how to run a school snack stand as a real business: revenue, costs, profit, pricing, start-up costs, break-even, free samples and fair partner splits. Kids play sorting games, use calculators and answer quizzes to earn badges. It ends with a profit tracker for every sale day that works out each partner's share. Also called an entrepreneurship course, kids business lesson or cafe money tracker.">
+<meta name="description" content="A colourful, game-like mini course that teaches two young cafe owners how to run a school snack stand as a real business: revenue, costs, profit, pricing, start-up costs, break-even, free samples and fair partner splits. Kids play sorting games, use calculators and answer quizzes to earn badges. It ends with a product cost calculator and a profit tracker for every sale day that works out each partner's share. Also called an entrepreneurship course, kids business lesson or cafe money tracker.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@600;800&family=Nunito:wght@400;700;800&display=swap">
@@ -146,6 +146,16 @@ summary{cursor:pointer;font-weight:800;min-height:44px;display:flex;align-items:
 .cf{position:fixed;top:-20px;width:10px;height:14px;border-radius:3px;z-index:19;pointer-events:none;animation:fall 1.6s ease-in forwards}
 @keyframes fall{to{transform:translateY(105vh) rotate(540deg)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}.cf{display:none}}
+.ing{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) auto 44px;gap:6px;align-items:end;margin:6px 0}
+.ing label{font-size:12px;margin:0 0 2px}
+.ing .c{font-weight:800;font-size:14px;white-space:nowrap;padding-bottom:12px}
+.ing button,.pk button{padding:0;background:var(--card);color:var(--bad);border:2px solid var(--line)}
+.pk{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) 44px;gap:6px;align-items:end;margin:6px 0}
+.pk label{font-size:12px;margin:0 0 2px}
+@media(max-width:560px){.ing{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) 44px}.ing .nm{grid-column:1/-1}.ing .c{grid-column:1/-2;padding:0}}
+.plist{display:grid;gap:8px}
+.pitem{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;border:2px solid var(--line);border-radius:16px;padding:10px 12px}
+.pitem b{font-size:17px}
 footer{padding:24px max(5vw,16px);font-size:14px;color:var(--soft)}
 </style>
 </head>
@@ -160,6 +170,7 @@ footer{padding:24px max(5vw,16px);font-size:14px;color:var(--soft)}
 <a href="#level-5" data-l="l5">5 Free samples</a>
 <a href="#level-6" data-l="l6">6 Fair split</a>
 <a href="#level-7" data-l="l7">7 Keep records</a>
+<a href="#lab">Product lab</a>
 <a href="#tracker">Profit tracker</a>
 </nav>
 
@@ -168,7 +179,7 @@ footer{padding:24px max(5vw,16px);font-size:14px;color:var(--soft)}
 <div>
 <h1>Run the Chill Cafe like real business owners</h1>
 <p class="ar" lang="ar" dir="rtl">ريادة الأعمال خطوة بخطوة</p>
-<p>Seven short levels. Play each game, pass the quiz and win a badge. At the end you get your own profit tracker for every sale day.</p>
+<p>Seven short levels. Play each game, pass the quiz and win a badge. At the end you get a product lab for working out costs, and your own profit tracker for every sale day.</p>
 <div class="who"><span>Hz-Astro <i>cookies and tea</i></span><span>Mytro-14 <i>rose milk and brownies</i></span></div>
 <a class="cta" href="#level-1">Start level 1</a><a class="cta sec" href="#tracker">Go to the tracker</a>
 </div>
@@ -383,6 +394,42 @@ footer{padding:24px max(5vw,16px);font-size:14px;color:var(--soft)}
 <div class="quiz" id="quiz-l7"></div>
 <h3 style="margin-top:28px">Your badges</h3>
 <div class="shelf" id="shelf"></div>
+</div>
+</section>
+
+<section class="band alt" id="lab" style="--c:var(--orange)">
+<div class="wrap">
+<div class="lvl"><div class="num"><b>+</b></div><div><h2>Product lab</h2><span class="ar" lang="ar" dir="rtl">مختبر المنتجات وحساب التكلفة</span></div></div>
+<p>Want to sell something new? Write down what goes into one batch and how many items it makes. The calculator works out what one item costs you and a good price. Then add it to your menu with one tap.</p>
+<div class="grid2">
+<div class="card">
+<div class="fields">
+<div><label for="lab-name">Product name</label><input id="lab-name" type="text" placeholder="Mini donuts"></div>
+<div><label for="lab-owner">Whose product</label><select id="lab-owner"><option value="H">Hz-Astro</option><option value="M">Mytro-14</option></select></div>
+<div><label for="lab-made">Items one batch makes</label><input id="lab-made" type="number" inputmode="numeric" min="1" placeholder="24"></div>
+</div>
+<h3 style="margin-top:16px">Ingredients for one batch</h3>
+<p class="muted" style="margin:0">For each one: what the pack cost, how much is in the pack, and how much you used. Use the same unit for both, like grams, ml or pieces.</p>
+<div id="lab-ings"></div>
+<button type="button" class="alt2" id="lab-adding">Add an ingredient</button>
+<h3 style="margin-top:16px">Packaging for each item</h3>
+<div id="lab-packs"></div>
+<button type="button" class="alt2" id="lab-addpack">Add packaging</button>
+<div class="row" style="margin-top:14px"><button type="button" class="alt2" id="lab-example">Show a cookie example</button><button type="button" class="alt2" id="lab-clear">Start fresh</button></div>
+</div>
+<div class="card">
+<div id="lab-out"></div>
+<label for="lab-price">Your price: <span id="lab-pv"></span></label>
+<input id="lab-price" type="range" min="50" max="500" step="25" value="200">
+<div id="lab-verdict"></div>
+<div class="row" style="margin-top:12px"><button type="button" class="go" id="lab-save">Add to the menu</button><span id="lab-msg" class="muted"></span></div>
+</div>
+</div>
+<div class="card" style="margin-top:16px">
+<h3>Your products</h3>
+<p class="muted" style="margin-top:0">Tap a product to work out or change its cost. Changes reach the tracker's menu.</p>
+<div class="plist" id="lab-list"></div>
+</div>
 </div>
 </section>
 
@@ -677,6 +724,7 @@ function drawCheck() {
 const EMBED = JSON.parse(document.getElementById('data').textContent);
 const LOCAL = store.get('chill-tracker');
 let S = LOCAL && LOCAL.updated > (EMBED.updated || 0) ? LOCAL : EMBED;
+if (!Array.isArray(S.recipes)) S.recipes = [];
 let editing = null, dirty = false;
 const uid = () => Math.random().toString(36).slice(2, 9);
 const todayStr = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
@@ -809,6 +857,84 @@ function readSettings() {
 }
 function drawTracker() { drawDays(); drawTotals(); }
 
+
+/* ---------- product lab ---------- */
+const blankLab = () => ({ id: null, pid: null, name: '', owner: 'H', made: '', price: 200, ings: [{ n: '', p: '', s: '', u: '' }], packs: [{ n: 'Cup or box', b: '' }] });
+let LAB = blankLab(), labSure = null;
+const EXAMPLE = { id: null, pid: null, name: 'Choc chip cookies (example)', owner: 'H', made: 24, price: 200,
+  ings: [{ n: 'Flour', p: 0.6, s: 1000, u: 300 }, { n: 'Butter', p: 1.2, s: 250, u: 125 }, { n: 'Sugar', p: 0.5, s: 1000, u: 150 }, { n: 'Chocolate chips', p: 1, s: 200, u: 100 }, { n: 'Eggs', p: 1.8, s: 30, u: 1 }],
+  packs: [{ n: 'Paper bag', b: 20 }, { n: 'Logo sticker', b: 10 }] };
+const ingCost = (g) => { const p = parseFloat(g.p) || 0, sz = parseFloat(g.s) || 0, u = parseFloat(g.u) || 0; return sz > 0 ? Math.round(p * 1000 * u / sz) : 0; };
+function labCalc() {
+  const batch = LAB.ings.reduce((a, g) => a + ingCost(g), 0);
+  const made = Math.max(0, Math.round(parseFloat(LAB.made) || 0));
+  const pack = LAB.packs.reduce((a, k) => a + (Math.round(parseFloat(k.b)) || 0), 0);
+  const each = made ? Math.round(batch / made + pack) : 0;
+  return { batch, made, pack, each, sugg: Math.ceil(each * 2 / 50) * 50 };
+}
+function drawLabRows() {
+  $('#lab-name').value = LAB.name; $('#lab-owner').value = LAB.owner; $('#lab-made').value = LAB.made; $('#lab-price').value = LAB.price;
+  $('#lab-ings').innerHTML = LAB.ings.map((g, i) => `<div class="ing">
+    <div class="nm"><label for="li-n-${i}">Ingredient</label><input id="li-n-${i}" value="${esc(g.n)}" placeholder="Flour"></div>
+    <div><label for="li-p-${i}">Pack cost (OMR)</label><input id="li-p-${i}" type="number" inputmode="decimal" step="0.1" value="${esc(g.p)}"></div>
+    <div><label for="li-s-${i}">In the pack</label><input id="li-s-${i}" type="number" inputmode="decimal" value="${esc(g.s)}" placeholder="1000"></div>
+    <div><label for="li-u-${i}">You used</label><input id="li-u-${i}" type="number" inputmode="decimal" value="${esc(g.u)}" placeholder="300"></div>
+    <span class="c" id="li-c-${i}"></span>
+    <button type="button" data-ri="${i}" aria-label="Remove ingredient">✕</button></div>`).join('');
+  $('#lab-packs').innerHTML = LAB.packs.map((k, i) => `<div class="pk">
+    <div><label for="lp-n-${i}">Item</label><input id="lp-n-${i}" value="${esc(k.n)}" placeholder="Cup"></div>
+    <div><label for="lp-b-${i}">Baisa each</label><input id="lp-b-${i}" type="number" inputmode="numeric" value="${esc(k.b)}" placeholder="30"></div>
+    <button type="button" data-rp="${i}" aria-label="Remove packaging">✕</button></div>`).join('');
+  $$('#lab-ings [data-ri]').forEach((b) => b.addEventListener('click', () => { readLab(); LAB.ings.splice(+b.dataset.ri, 1); if (!LAB.ings.length) LAB.ings.push({ n: '', p: '', s: '', u: '' }); drawLabRows(); }));
+  $$('#lab-packs [data-rp]').forEach((b) => b.addEventListener('click', () => { readLab(); LAB.packs.splice(+b.dataset.rp, 1); drawLabRows(); }));
+  $('#lab-save').textContent = LAB.pid ? 'Update this product' : 'Add to the menu';
+  labOut();
+}
+function readLab() {
+  LAB.name = $('#lab-name').value; LAB.owner = $('#lab-owner').value; LAB.made = $('#lab-made').value; LAB.price = +$('#lab-price').value;
+  LAB.ings = LAB.ings.map((g, i) => ({ n: $('#li-n-' + i).value, p: $('#li-p-' + i).value, s: $('#li-s-' + i).value, u: $('#li-u-' + i).value }));
+  LAB.packs = LAB.packs.map((k, i) => ({ n: $('#lp-n-' + i).value, b: $('#lp-b-' + i).value }));
+}
+function labOut() {
+  const c = labCalc(), price = LAB.price, prof = price - c.each;
+  LAB.ings.forEach((g, i) => { const el = $('#li-c-' + i); if (el) el.textContent = ingCost(g) ? omr(ingCost(g)) : ''; });
+  $('#lab-pv').textContent = `${price} baisa`;
+  const rows = LAB.ings.map((g) => ({ l: g.n || 'Ingredient', v: ingCost(g) })).filter((r) => r.v > 0).sort((a, b) => b.v - a.v);
+  $('#lab-out').innerHTML = `<div class="kpis"><div class="kpi"><small>One batch costs</small><b>${omr(c.batch)}</b></div><div class="kpi hl"><small>One item costs you</small><b>${c.made ? c.each + ' baisa' : '–'}</b></div><div class="kpi"><small>Good price</small><b>${c.made && c.each ? c.sugg + ' baisa' : '–'}</b></div></div>
+    ${c.made ? `<p class="muted" style="margin:0">${c.made} items share the batch cost${c.pack ? `, plus ${c.pack} baisa packaging each` : ''}.</p>` : '<p class="muted" style="margin:0">Type how many items one batch makes to see the cost of one item.</p>'}
+    ${rows.length ? `<p style="font-weight:800;margin:10px 0 0">Where the batch money goes</p>${bars(rows.slice(0, 6), Math.max(...rows.map((r) => r.v)))}` : ''}`;
+  let v = '';
+  if (c.made && c.each) {
+    if (prof < 0) v = `<p class="fb no">At ${price} baisa you lose ${-prof} baisa on every item.</p>`;
+    else if (price > 300) v = `<p class="fb no">Over 300 baisa is a lot for kids. Can a smaller size bring the cost down?</p>`;
+    else v = `<p class="fb ${prof >= c.each * 0.5 ? 'ok' : 'no'}">Profit ${prof} baisa per item. Sell 50 and you make ${omr(prof * 50)}.${prof < c.each * 0.5 ? ' That is a small profit.' : ''}</p>`;
+    if (c.sugg > 300) v += `<p class="muted">Double the cost would be ${c.sugg} baisa, above the 300 baisa limit. Try cheaper ingredients or smaller pieces.</p>`;
+  }
+  $('#lab-verdict').innerHTML = v;
+}
+function drawLabList() {
+  $('#lab-list').innerHTML = S.menu.length ? S.menu.map((p) => {
+    const r = S.recipes.find((x) => x.pid === p.id);
+    return `<div class="pitem"><div><b>${esc(p.name)}</b> <span class="own ${p.owner}">${NAMES[p.owner]}</span><br><span class="muted">Costs ${p.cost} baisa · sells for ${p.price} baisa · profit ${p.price - p.cost} baisa</span></div>
+      <div class="row"><button type="button" class="alt2" data-lo="${esc(p.id)}">${r ? 'Edit recipe' : 'Work out cost'}</button><button type="button" class="alt2" data-lx="${esc(p.id)}">${labSure === p.id ? 'Tap again to remove' : 'Remove'}</button></div></div>`;
+  }).join('') : '<p class="muted">No products yet. Add one with the calculator above.</p>';
+  $$('#lab-list [data-lo]').forEach((b) => b.addEventListener('click', () => {
+    const p = S.menu.find((x) => x.id === b.dataset.lo); if (!p) return;
+    const r = S.recipes.find((x) => x.pid === p.id);
+    LAB = r ? JSON.parse(JSON.stringify(r)) : { ...blankLab(), pid: p.id, name: p.name, owner: p.owner, price: p.price };
+    LAB.name = p.name; LAB.owner = p.owner; LAB.price = p.price;
+    $('#lab-msg').textContent = ''; drawLabRows(); $('#lab').scrollIntoView({ block: 'start' });
+  }));
+  $$('#lab-list [data-lx]').forEach((b) => b.addEventListener('click', async () => {
+    const id = b.dataset.lx;
+    if (labSure !== id) { labSure = id; drawLabList(); return; }
+    labSure = null; S.menu = S.menu.filter((x) => x.id !== id); S.recipes = S.recipes.filter((x) => x.pid !== id);
+    if (LAB.pid === id) LAB = blankLab();
+    afterMenuChange(); await persist($('#lab-msg'));
+  }));
+}
+function afterMenuChange() { drawLabRows(); drawLabList(); drawMenu(); if (!editing && !dirty) drawProds(null); }
+
 /* ---------- wire up ---------- */
 drawBadges(); drawSort();
 Object.keys(QUIZ).forEach(drawQuiz);
@@ -833,10 +959,30 @@ $('#t-save').addEventListener('click', async () => {
   await persist($('#t-msg'));
 });
 $('#t-cancel').addEventListener('click', resetForm);
+drawLabRows(); drawLabList();
+['lab-ings', 'lab-packs'].forEach((id) => $('#' + id).addEventListener('input', () => { readLab(); labOut(); }));
+['lab-name', 'lab-owner', 'lab-made', 'lab-price'].forEach((id) => $('#' + id).addEventListener('input', () => { readLab(); labOut(); }));
+$('#lab-adding').addEventListener('click', () => { readLab(); LAB.ings.push({ n: '', p: '', s: '', u: '' }); drawLabRows(); });
+$('#lab-addpack').addEventListener('click', () => { readLab(); LAB.packs.push({ n: '', b: '' }); drawLabRows(); });
+$('#lab-example').addEventListener('click', () => { LAB = JSON.parse(JSON.stringify(EXAMPLE)); $('#lab-msg').textContent = 'These numbers are only an example.'; drawLabRows(); });
+$('#lab-clear').addEventListener('click', () => { LAB = blankLab(); $('#lab-msg').textContent = ''; drawLabRows(); });
+$('#lab-save').addEventListener('click', async () => {
+  readLab(); const c = labCalc(), name = LAB.name.trim();
+  if (!name) { $('#lab-msg').textContent = 'Give the product a name first.'; return; }
+  if (!c.made || !c.each) { $('#lab-msg').textContent = 'Add ingredients and how many items one batch makes.'; return; }
+  const pid = LAB.pid || uid();
+  const prod = { id: pid, name, owner: LAB.owner, price: LAB.price, cost: c.each };
+  const i = S.menu.findIndex((x) => x.id === pid); if (i >= 0) S.menu[i] = prod; else S.menu.push(prod);
+  const rec = { ...JSON.parse(JSON.stringify(LAB)), id: LAB.id || uid(), pid, name };
+  const j = S.recipes.findIndex((x) => x.pid === pid); if (j >= 0) S.recipes[j] = rec; else S.recipes.push(rec);
+  LAB = blankLab(); afterMenuChange(); toast(`${name} is on the menu!`);
+  await persist($('#lab-msg'));
+});
+
 $('#t-addp').addEventListener('click', () => { readSettings(); S.menu.push({ id: uid(), name: 'New product', owner: 'H', price: 100, cost: 50 }); drawMenu(); $('#t-smsg').textContent = 'Not saved yet.'; });
 $('#t-adds').addEventListener('click', () => { readSettings(); S.startup.push({ id: uid(), name: 'New item', amt: 0, by: 'H' }); drawMenu(); $('#t-smsg').textContent = 'Not saved yet.'; });
 $('#t-savesettings').addEventListener('click', async () => {
-  readSettings(); drawMenu(); drawTracker(); if (!editing && !dirty) drawProds(null);
+  readSettings(); drawMenu(); drawTracker(); drawLabList(); if (!editing && !dirty) drawProds(null);
   await persist($('#t-smsg'));
 });
 $('#t-copyb').addEventListener('click', () => copyText(JSON.stringify(S), $('#t-rmsg')));
@@ -845,7 +991,7 @@ $('#t-doRestore').addEventListener('click', async () => {
   try {
     const x = JSON.parse($('#t-restore').value);
     if (!x || !Array.isArray(x.days) || !Array.isArray(x.menu) || !Array.isArray(x.startup)) throw 0;
-    S = x; $('#t-restore').value = ''; drawMenu(); drawTracker(); resetForm();
+    S = x; if (!Array.isArray(S.recipes)) S.recipes = []; $('#t-restore').value = ''; drawMenu(); drawTracker(); drawLabList(); resetForm();
     await persist($('#t-rmsg'));
   } catch (e) { $('#t-rmsg').textContent = 'That code did not work. Copy the whole backup code and try again.'; }
 });
